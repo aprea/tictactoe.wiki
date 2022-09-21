@@ -83,7 +83,7 @@ These changes should be reflected in your browser without needing to manually re
 
 A standard tic-tac-toe game board is a 3x3 grid but I want to make this a little more challenging by allowing a customizable game board size, e.g. 4x4, 5x5, 6x6, etc.
 
-**Note:** From here onwards I will place code snippets in collapsible panels. This will give you the opportunity to code the solution yourself. If you get stuck, you can always expand the panel to view the example solution.
+**Note:** From here onwards I will place code snippets in collapsible "Solution" panels. This will give you the opportunity to code the solution yourself. If you get stuck, you can always expand the panel to view the example solution.
 
 **Tasks**
 
