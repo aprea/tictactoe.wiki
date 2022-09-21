@@ -146,7 +146,7 @@ Now that we have some basic data structures in place we can begin rendering the 
 
 But first, let's think about what we're actually trying to build here.
 
-The game of tic-tac-toe is a 2 player game. Each player takes turns placing an X or O on the game board with the aim of having 3 of their marks in a row either horizontally, vertically or diagonally.
+Tic-tac-toe is a 2 player game. Each player takes turns placing an `X` or `O` on the game board with the aim of having 3 of their marks in a row either horizontally, vertically or diagonally.
 
 So, for a 3x3 grid, we need a total of 9 cells (buttons) for the players to interact with.
 
