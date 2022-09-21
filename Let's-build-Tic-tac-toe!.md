@@ -351,7 +351,7 @@ We have a board but no way for our players to interact with it. Let's let our pl
 
 **Tasks**
 1. Create and initialise some state in the `App` component to store whose turn it is. Let's randomise the initial state so it alternates between `X` going first and `O` going first.
-2. Add an `onClick` handler to the board buttons. It should update the board state depending on whose turn it is. Each button can only be clicked once. Toggle the turn to the other player after each click. Don't worry about adding any win condition logic at this stage.
+2. Add an `onClick` handler to the board buttons. It should update the board state depending on whose turn it is. Each button can only be clicked once. Toggle the turn to the other player after each click. Don't worry about adding any win condition logic at this stage. 
 3. Add a message above the board to indicate whose turn it is, e.g. "X Turn" or "O Turn".
 
 <details>
@@ -409,7 +409,8 @@ Let's now implement the win condition logic.
 2. Create 3 functions outside of the component to detect the 3 winning conditions, i.e. `isHorizontalWinner`, `isVerticalWinner` and `isDiagonalWinner`.
 3. Call these functions in the game board button's `onClick` handler and update the game-winner state as necessary.
 4. When someone wins, replace the "X Turn" / "O Turn" message with the game result, e.g. "X won!" or "O won!".
-5. If someone wins, disable al the board button to prevent additional turns.
+5. If someone wins, disable the board buttons to prevent additional turns.
+6. Try to increase the board size via the `BOARD_SIZE` variable, does the win condition logic still work as expected?
 
 To give you a head start, see an example implementation of the `isHorizontalWinner` function below:
 
@@ -647,7 +648,7 @@ The "Restart game" button should look something like this:
 </button>
 ```
 
-And here's what the `App` component looks like with the "Restart button":
+And here's what the `App` component looks like with the "Restart game" button:
 
 ```jsx
 function App() {
