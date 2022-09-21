@@ -54,3 +54,27 @@ You should now see a lovely spinning React logo:
 
 <img width="543" alt="Screen Shot 2022-09-21 at 10 09 27 am" src="https://user-images.githubusercontent.com/1527164/191386216-2d2f02bc-d508-4604-86bc-5686c28c6d6f.png">
 
+## Starting fresh
+
+Let's remove most of the boilerplate code in the main app file so we have a blank canvas to work with.
+
+Your `src/App.tsx` file should look like this:
+
+```jsx
+import React from 'react';
+import './App.css';
+
+function App() {
+  return (
+    <div className="App">
+      <p>Hello</p>
+    </div>
+  );
+}
+
+export default App;
+```
+
+Let's also remove all the existing styles in `src/App.css`.
+
+These changes should be reflected in your browser without needing to manual reload the page thanks to the magic of Fast Refresh.
