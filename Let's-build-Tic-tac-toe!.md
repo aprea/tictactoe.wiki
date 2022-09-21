@@ -731,7 +731,7 @@ The game is now complete but winning feels a little anticlimactic. Let's make th
 
 **Tasks**
 
-1. Find and install a React confetti NPM package.
+1. Find and install a React confetti npm package.
 2. The confetti component should be displayed when a player wins the game.
 
 <details>
