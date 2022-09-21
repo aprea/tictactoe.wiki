@@ -77,7 +77,7 @@ export default App;
 
 Let's also remove all the existing styles in `src/App.css`.
 
-These changes should be reflected in your browser without needing to manual reload the page thanks to the magic of Fast Refresh.
+These changes should be reflected in your browser without needing to manually reload the page thanks to the magic of Fast Refresh.
 
 ## The game board
 
