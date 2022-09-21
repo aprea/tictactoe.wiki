@@ -408,6 +408,7 @@ Let's now implement the win condition logic.
 1. Create and initialise some state in the `App` component to store the winning player.
 2. Create 3 functions outside of the component to detect the 3 winning conditions, i.e. `isHorizontalWinner`, `isVerticalWinner` and `isDiagonalWinner`.
 3. Call these functions in the game board button's `onClick` handler and update the game-winner state as necessary.
+4. When someone wins, replace the "X Turn" / "O Turn" message with the game result, e.g. "X won!" or "O won!".
 
 To give you a head start, see an example implementation of the `isHorizontalWinner` function below:
 
@@ -506,8 +507,6 @@ function App() {
               const newBoard = new Map(board).set(key, isXTurn ? Cell.X : Cell.O);
               setBoard(newBoard);
 
-              setIsXTurn(!isXTurn);
-
               const [row, col] = key.split('_').map(Number);
 
               if (
@@ -518,6 +517,8 @@ function App() {
                 setWinner(isXTurn ? Cell.X : Cell.O);
                 return;
               }
+
+              setIsXTurn(!isXTurn);
             }}
             type="button"
           >
@@ -540,3 +541,19 @@ At this point, the app should correctly detect all possible win conditions and d
 
 Most games of tac-tac-toe end in a draw, so let's implement the draw logic now.
 
+**Tasks**
+
+1. Create and initialise some state in the `App` component to store the draw state.
+2. Add logic to the game board button's `onClick` handler and update the draw state as necessary.
+3. In the event of a draw, replace the "X Turn" / "O Turn" message with "Draw!".
+
+<details>
+<summary>Solution</summary>
+
+After implementing the draw logic the `App` component now looks like this:
+
+```jsx
+
+```
+
+</details>
