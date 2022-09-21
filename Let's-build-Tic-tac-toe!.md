@@ -400,7 +400,7 @@ When implemented, each player will be able to take turns but there is no win or 
 
 <img width="396" alt="Screen Shot 2022-09-21 at 3 17 45 pm" src="https://user-images.githubusercontent.com/1527164/191420196-6daba6f5-d3be-4244-bde5-0799122969b4.png">
 
-## Win condition
+## Win conditions
 
 Let's now implement the win condition logic.
 
