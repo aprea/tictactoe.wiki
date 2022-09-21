@@ -341,6 +341,6 @@ The game board should now look like this:
 
 <img width="331" alt="Screen Shot 2022-09-21 at 12 56 45 pm" src="https://user-images.githubusercontent.com/1527164/191404272-c5e5779a-66e7-4273-bfc4-8e585ed2115b.png">
 
-**Note:** Fast Refresh **does not** reset a component's local state between code changes so you'll need to manually refresh the browser in this instance. Keep this in mind as we progress through this workshop. 
+**Note:** Fast Refresh **does not** reset a component's local state between code changes so you'll need to manually reload the browser in this instance. Keep this in mind as we progress through this workshop. 
 
 </details>
