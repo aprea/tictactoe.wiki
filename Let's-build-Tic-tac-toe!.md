@@ -1,6 +1,6 @@
 ## Introduction
 
-In this tutorial, we'll build the [tic-tac-toe](https://en.wikipedia.org/wiki/Tic-tac-toe) game from scratch using React and TypeScript.
+In this workshop, we'll build the [tic-tac-toe](https://en.wikipedia.org/wiki/Tic-tac-toe) game from scratch using React and TypeScript.
 
 ## What is tic-tac-toe?
 
