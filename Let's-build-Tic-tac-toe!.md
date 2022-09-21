@@ -78,3 +78,57 @@ export default App;
 Let's also remove all the existing styles in `src/App.css`.
 
 These changes should be reflected in your browser without needing to manual reload the page thanks to the magic of Fast Refresh.
+
+## The game board
+
+A standard tic-tac-toe game board is a 3x3 grid but I want to make this a little more challenging by allowing a customizable game board size, e.g. 4x4, 5x5, 6x6, etc.
+
+**Note:** From here onwards I will place code snippets in collapsible panels. This will give you the opportunity to code the solution yourself. If you get stuck, you can always expand the panel to view the example solution.
+
+**Tasks**
+
+1. Create a constant to store our game board size.
+2. Create some constants for our possible board values, e.g. 'X', 'O' and empty. How should we store these?
+3. Create and initialise an "initial game board" variable. This will represent the default empty state of the NxN grid. There are a few different data structures you could use for this, e.g. multidimensional vs flat.
+
+<details>
+  <summary>Solution</summary>
+
+
+For this project, I decided to use a [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) object to represent the game board. But you can also use a 2D array. Maps are similar to regular objects but have handy getter and setter methods.
+
+For the possible board values, I decided to store these in an [Enum](https://www.typescriptlang.org/docs/handbook/enums.html). Enums are a TypeScript-specific language feature and one of the few features which is not a type-level extension of JavaScript.
+
+Here's what I have so far:
+
+```ts
+const BOARD_SIZE = 3;
+
+enum Cell {
+  Empty = '',
+  X = 'X',
+  O = 'O',
+}
+
+const initialBoard = new Map<string, Cell>();
+
+for (let i = 0; i < BOARD_SIZE; i++) {
+  for (let j = 0; j < BOARD_SIZE; j++) {
+    initialBoard.set(`${i}_${j}`, Cell.Empty);
+  }
+}
+```
+
+**Note:** This code is placed **outside** of the component (just below the imports).
+
+You can try console logging `initialBoard` to see the result of these for loops:
+
+```ts
+console.log( initialBoard );
+```
+
+You should see the following:
+
+<img width="162" alt="Screen Shot 2022-09-21 at 11 07 53 am" src="https://user-images.githubusercontent.com/1527164/191391744-2661fa64-6431-4eac-8eb8-0082f1254773.png">
+
+</details> 
