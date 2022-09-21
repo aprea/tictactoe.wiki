@@ -396,7 +396,7 @@ function App() {
 Take note of how we update the board state in the `onClick` handler. In React, we never want to directly update state variables, i.e. we shouldn't directly update the `board` variable, instead, we want to update the `board` state via the setter that the `setState` hook provides, i.e. `setBoard`. You can read more about the `useState` hook here → https://reactjs.org/docs/hooks-state.html
 </details>
 
-When implemented, each player will now be able to take turns but there is no win or draw state:
+When implemented, each player will be able to take turns but there is no win or draw state:
 
 <img width="396" alt="Screen Shot 2022-09-21 at 3 17 45 pm" src="https://user-images.githubusercontent.com/1527164/191420196-6daba6f5-d3be-4244-bde5-0799122969b4.png">
 
