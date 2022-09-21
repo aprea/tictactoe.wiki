@@ -92,8 +92,7 @@ A standard tic-tac-toe game board is a 3x3 grid but I want to make this a little
 3. Create and initialise an "initial game board" variable. This will represent the default empty state of the NxN grid. There are a few different data structures you could use for this, e.g. multidimensional vs flat.
 
 <details>
-  <summary>Solution</summary>
-
+<summary>Solution</summary>
 
 For this project, I decided to use a [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) object to represent the game board. But you can also use a 2D array. Maps are similar to regular objects but have handy getter and setter methods.
 
@@ -121,6 +120,14 @@ for (let i = 0; i < BOARD_SIZE; i++) {
 
 **Note:** This code is placed **outside** of the component (just below the imports).
 
+Take note of this line:
+
+```ts
+const initialBoard = new Map<string, Cell>();
+```
+
+This is our first line that contains TypeScript syntax. The angle bracket syntax here represents a [Generic](https://www.typescriptlang.org/docs/handbook/2/generics.html). This lets us define the shape of our map for future usage, i.e. each map entry will have a `string` key (e.g. `'1_1'`, `'2_2'`, etc.) and a `Cell` value (i.e. `''` or `'X'` or `'O'`).
+
 You can try console logging `initialBoard` to see the result of these for loops:
 
 ```ts
@@ -131,4 +138,20 @@ You should see the following:
 
 <img width="162" alt="Screen Shot 2022-09-21 at 11 07 53 am" src="https://user-images.githubusercontent.com/1527164/191391744-2661fa64-6431-4eac-8eb8-0082f1254773.png">
 
-</details> 
+</details>
+
+## Render the game board
+
+Now that we have some basic data structures in place we can begin rendering the game board.
+
+But first, let's think about what we're actually trying to build here.
+
+The game of tic-tac-toe is a 2 player game. Each player takes turns placing an X or O on the game board with the aim of having 3 of their marks in a row either horizontally, vertically or diagonally.
+
+So, for a 3x3 grid, we need a total of 9 cells (buttons) for the players to interact with.
+
+**Tasks**
+1. Create and initialise some state in the `App` component to store the game board state.
+2. Loop through that state to render some buttons.
+
+ 
