@@ -2,6 +2,9 @@
 
 In this workshop, we'll build the [tic-tac-toe](https://en.wikipedia.org/wiki/Tic-tac-toe) game from scratch using React and TypeScript.
 
+* **Time:** ~1 hour.
+* **Difficulty:** Beginner-intermediate.
+
 ## What is tic-tac-toe?
 
 >**Tic-tac-toe** (American English), **noughts and crosses** (Commonwealth English), or **Xs and Os** (Irish English) is a paper-and-pencil game for two players who take turns marking the spaces in a three-by-three grid with _X_ or _O_. The player who succeeds in placing three of their marks in a horizontal, vertical, or diagonal row is the winner. It is a solved game, with a forced draw assuming best play from both players.
