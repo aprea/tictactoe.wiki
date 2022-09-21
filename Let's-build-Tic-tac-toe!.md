@@ -79,7 +79,7 @@ Let's also remove all the existing styles in `src/App.css`.
 
 These changes should be reflected in your browser without needing to manually reload the page thanks to the magic of Fast Refresh.
 
-## The game board
+## Game board data structure
 
 A standard tic-tac-toe game board is a 3x3 grid but I want to make this a little more challenging by allowing a customizable game board size, e.g. 4x4, 5x5, 6x6, etc.
 
