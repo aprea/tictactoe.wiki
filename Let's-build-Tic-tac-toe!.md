@@ -152,6 +152,174 @@ So, for a 3x3 grid, we need a total of 9 cells (buttons) for the players to inte
 
 **Tasks**
 1. Create and initialise some state in the `App` component to store the game board state.
-2. Loop through that state to render some buttons.
+2. Loop through that state to render a basic game board (don't worry about styles for now). Each button in the grid should represent the state of the corresponding cell and contain the appropriate mark, i.e. `X` or `O` or empty.
 
- 
+<details>
+<summary>Solution</summary>
+
+My `App` component now looks like this:
+
+```jsx
+import React, { useState } from 'react';
+import './App.css';
+
+const BOARD_SIZE = 3;
+
+enum Cell {
+  Empty = '',
+  X = 'X',
+  O = 'O',
+}
+
+const initialBoard = new Map<string, Cell>();
+
+for (let i = 0; i < BOARD_SIZE; i++) {
+  for (let j = 0; j < BOARD_SIZE; j++) {
+    initialBoard.set(`${i}_${j}`, Cell.Empty);
+  }
+}
+
+function App() {
+  const [board, setBoard] = useState(initialBoard);
+
+  return (
+    <div className="App">
+      {Array.from(board.entries()).map(([key, value]) => (
+        <button
+          key={key}
+          type="button"
+        >
+          { value }
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export default App;
+```
+
+Note that because I decided to use a `Map` object to represent the board state I am able to simply map over each entry in `board` to render the game board.
+
+In the browser, you should see 9 small buttons in a horizontal line.
+</details>
+
+## Styles
+
+We now have some buttons but it doesn't really look like a tic-tac-toe game board at the moment. Let's add some CSS to fix that.
+
+I'll skip the tasks for this step to save a little time as this workshop is more focused on React and TypeScript rather than styling. Please see the solution below.
+
+<details>
+<summary>Solution</summary>
+
+I have modified the markup a little to support the new styles:
+
+```jsx
+function App() {
+  const [board, setBoard] = useState(initialBoard);
+
+  return (
+    <div className="App">
+      <div
+        className="board"
+        style={ { width: `${(BOARD_SIZE * 100) + (BOARD_SIZE - 1) * 5}px` } }
+      >
+        {Array.from(board.entries()).map(([key, value]) => (
+          <button
+            className="cell"
+            key={key}
+            type="button"
+          >
+            {value && <span className="sr-only">{value}</span>}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+```
+
+And here is the full set of `App.css` styles for the final version of the project: 
+
+```css
+.App {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  justify-content: center;
+}
+
+h2 {
+  margin: 0 0 40px;
+}
+
+.sr-only:not(:focus):not(:active) {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.board {
+  background-color: #000;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.cell {
+  align-items: center;
+  background-color: #fff;
+  border: 0;
+  display: flex;
+  height: 100px;
+  justify-content: center;
+  padding: 0;
+  padding: 15px;
+  position: relative;
+  width: 100px;
+}
+
+.cell:not(:disabled) {
+  cursor: pointer;
+}
+
+.cell-o:before {
+  border-radius: 50%;
+  border: 8px solid #f00;
+  box-sizing: border-box;
+  content: '';
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.cell-x:before, .cell-x:after {
+  background-color: #00f;
+  border-radius: 10px;
+  content: '';
+  display: block;
+  height: calc(100% - 15px);
+  position: absolute;
+  width: 10px;
+}
+
+.cell-x:before {
+  rotate: 45deg;
+}
+
+.cell-x:after {
+  rotate: -45deg;
+}
+
+.restart-game {
+  margin: 40px 0 0;
+}
+```
+
+</details>
