@@ -344,3 +344,55 @@ The game board should now look like this:
 **Note:** Fast Refresh **does not** update a component's local state between code changes so in this instance you'll need to manually reload the browser to see the changes. Keep this in mind as we progress through this workshop. 
 
 </details>
+
+## Taking turns
+
+We have a board but no way for our players to interact with it. Let's let our players take their turn.
+
+**Tasks**
+1. Create and initialise some state in the `App` component to store whose turn it is. Let's randomise the initial state so it alternates between `X` going first and `O` going first.
+2. Add an `onClick` handler to the board buttons. It should update the board state depending on whose turn it is. Each button can only be clicked once. Toggle the turn to the other player after each click. Don't worry about adding any win condition logic at this stage.
+3. Add a message above the board to indicate whose turn it is, e.g. "X Turn" or "O Turn".
+
+<details>
+<summary>Solution</summary>
+
+My `App` component now looks like this.
+
+```jsx
+function App() {
+  const [board, setBoard] = useState(initialBoard);
+  const [isXTurn, setIsXTurn] = useState(Math.random()>=0.5);
+
+  return (
+    <div className="App">
+      <h2>{isXTurn ? 'X' : 'O'} Turn</h2>
+      <div
+        className="board"
+        style={ { width: `${(BOARD_SIZE * 100) + (BOARD_SIZE - 1) * 5}px` } }
+      >
+        {Array.from(board.entries()).map(([key, value]) => (
+          <button
+            className={`cell${value !== Cell.Empty ? ` cell-${value.toLowerCase()}` : ''}`}
+            disabled={value !== Cell.Empty}
+            key={key}
+            onClick={() => {
+              const newBoard = new Map(board).set(key, isXTurn ? Cell.X : Cell.O);
+              setBoard(newBoard);
+
+              setIsXTurn(!isXTurn);
+            }}
+            type="button"
+          >
+            {value && <span className="sr-only">{value}</span>}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+```
+
+Take note of how we update the board state in the `onClick` handler. In React, we never want to directly update state.
+
+</details>
