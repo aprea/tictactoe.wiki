@@ -227,7 +227,7 @@ function App() {
       >
         {Array.from(board.entries()).map(([key, value]) => (
           <button
-            className="cell"
+            className={`cell${value !== Cell.Empty ? ` cell-${value.toLowerCase()}` : ''}`}
             key={key}
             type="button"
           >
@@ -321,5 +321,26 @@ h2 {
   margin: 40px 0 0;
 }
 ```
+
+You should now have an empty game board:
+
+<img width="336" alt="Screen Shot 2022-09-21 at 12 51 14 pm" src="https://user-images.githubusercontent.com/1527164/191403498-fddd5591-a0b4-43e6-8064-b0afc8b9efaf.png">
+
+Let's add some temporary code after the `for` loops to make sure everything is rendering properly:
+
+```ts
+initialBoard.set('0_0', Cell.X);
+initialBoard.set('0_1', Cell.O);
+initialBoard.set('1_1', Cell.X);
+initialBoard.set('1_2', Cell.O);
+initialBoard.set('2_2', Cell.X);
+initialBoard.set('2_0', Cell.O);
+```
+
+The game board should now look like this:
+
+<img width="331" alt="Screen Shot 2022-09-21 at 12 56 45 pm" src="https://user-images.githubusercontent.com/1527164/191404272-c5e5779a-66e7-4273-bfc4-8e585ed2115b.png">
+
+**Note:** Fast Refresh **does not** reset a component's local state between code changes so you'll need to manually refresh the browser in this instance. Keep this in mind as we progress through this workshop. 
 
 </details>
