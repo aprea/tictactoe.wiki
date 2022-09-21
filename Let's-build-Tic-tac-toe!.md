@@ -350,7 +350,7 @@ The game board should now look like this:
 We now have a board but no way for our players to interact with it. Let's let our players take their turns.
 
 **Tasks**
-1. Create and initialise some state in the `App` component to store whose turn it is. Let's randomise the initial state so it alternates between `X` going first and `O` going first.
+1. Create and initialise some state in the `App` component to store whose turn it is. Let's randomise the initial state so it randomly chooses who goes first.
 2. Add an `onClick` handler to the board buttons. It should update the board state depending on whose turn it is. Each button can only be clicked once. Toggle the turn to the other player after each click. Don't worry about adding any win condition logic at this stage. 
 3. Add a message above the board to indicate whose turn it is, e.g. "X Turn" or "O Turn".
 
