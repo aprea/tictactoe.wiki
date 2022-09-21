@@ -530,8 +530,13 @@ function App() {
 }
 ```
 
-At this point, the app should correctly detect all possible win conditions and display the results as expected:
+At this point, the app should correctly detect all possible win conditions and display the result as expected:
 
 <img width="350" alt="Screen Shot 2022-09-21 at 3 36 16 pm" src="https://user-images.githubusercontent.com/1527164/191422672-a5c7dd89-8515-4d78-9644-72a3f88ed4f8.png">
 
 </details>
+
+## Draw condition
+
+Most games of tac-tac-toe end in a draw, so let's implement the draw logic now.
+
