@@ -393,6 +393,6 @@ function App() {
 }
 ```
 
-Take note of how we update the board state in the `onClick` handler. In React, we never want to directly update state.
+Take note of how we update the board state in the `onClick` handler. In React, we never want to directly update state variables, i.e. we shouldn't directly update the `board` variable, instead, we want to update the state via the setter that the `setState` hook provides, i.e. `setBoard`. You can read more about the `useState` hook here → https://reactjs.org/docs/hooks-state.html
 
 </details>
