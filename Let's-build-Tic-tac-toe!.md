@@ -393,6 +393,145 @@ function App() {
 }
 ```
 
-Take note of how we update the board state in the `onClick` handler. In React, we never want to directly update state variables, i.e. we shouldn't directly update the `board` variable, instead, we want to update the state via the setter that the `setState` hook provides, i.e. `setBoard`. You can read more about the `useState` hook here → https://reactjs.org/docs/hooks-state.html
+Take note of how we update the board state in the `onClick` handler. In React, we never want to directly update state variables, i.e. we shouldn't directly update the `board` variable, instead, we want to update the `board` state via the setter that the `setState` hook provides, i.e. `setBoard`. You can read more about the `useState` hook here → https://reactjs.org/docs/hooks-state.html
+
+Each player can now take turns but there is no win or draw state:
+
+<img width="396" alt="Screen Shot 2022-09-21 at 3 17 45 pm" src="https://user-images.githubusercontent.com/1527164/191420196-6daba6f5-d3be-4244-bde5-0799122969b4.png">
+</details>
+
+## Win condition
+
+Let's now implement the win condition logic.
+
+**Tasks**
+1. Create and initialise some state in the `App` component to store the winning player.
+2. Create 3 functions outside of the component to detect the 3 winning conditions, i.e. `isHorizontalWinner`, `isVerticalWinner` and `isDiagonalWinner`.
+3. Call these functions in the game board button's `onClick` handler and update the game-winner state as necessary.
+
+To give you a head start, see an example implementation of the `isHorizontalWinner` function below:
+
+```jsx
+const isHorizontalWinner = (board: Map<string, Cell>, lastRow: number, lastCol: number) => {
+  const lastCell = board.get(`${lastRow}_${lastCol}`);
+
+  for (let i = 0; i < BOARD_SIZE; i++) {
+    if (board.get(`${lastRow}_${i}`) !== lastCell) {
+      return false;
+    }
+  }
+
+  return true;
+};
+```
+
+<details>
+<summary>Solution</summary>
+
+Here are the 3 win condition functions:
+
+```ts
+const isHorizontalWinner = (board: Map<string, Cell>, lastRow: number, lastCol: number) => {
+  const lastCell = board.get(`${lastRow}_${lastCol}`);
+
+  for (let i = 0; i < BOARD_SIZE; i++) {
+    if (board.get(`${lastRow}_${i}`) !== lastCell) {
+      return false;
+    }
+  }
+
+  return true;
+};
+
+const isVerticalWinner = (board: Map<string, Cell>, lastRow: number, lastCol: number) => {
+  const lastCell = board.get(`${lastRow}_${lastCol}`);
+
+  for (let i = 0; i < BOARD_SIZE; i++) {
+    if (board.get(`${i}_${lastCol}`) !== lastCell) {
+      return false;
+    }
+  }
+
+  return true;
+};
+
+const isDiagonalWinner = (board: Map<string, Cell>, lastRow: number, lastCol: number) => {
+  const lastCell = board.get(`${lastRow}_${lastCol}`);
+
+  if (lastRow === lastCol) {
+    for (let i = 0; i < BOARD_SIZE; i++) {
+      if (board.get(`${i}_${i}`) !== lastCell) {
+        return false;
+      }
+    }
+  } else {
+    for (let i = 0; i < BOARD_SIZE; i++) {
+      if (board.get(`${i}_${BOARD_SIZE - 1 - i}`) !== lastCell) {
+        return false;
+      }
+    }
+  }
+
+  return true;
+};
+```
+
+And this is what the `App` component looks like after calling these functions:
+
+```jsx
+function App() {
+  const [board, setBoard] = useState(initialBoard);
+  const [isXTurn, setIsXTurn] = useState(Math.random()>=0.5);
+  const [winner, setWinner] = useState<Cell>(Cell.Empty);
+
+  return (
+    <div className="App">
+      <h2>
+        {winner !== Cell.Empty ? (
+          <span>{winner} won!</span>
+        ) : (
+          <span>{isXTurn ? 'X' : 'O'} Turn</span>
+        )}
+      </h2>
+      <div
+        className="board"
+        style={ { width: `${(BOARD_SIZE * 100) + (BOARD_SIZE - 1) * 5}px` } }
+      >
+        {Array.from(board.entries()).map(([key, value]) => (
+          <button
+            className={`cell${value !== Cell.Empty ? ` cell-${value.toLowerCase()}` : ''}`}
+            disabled={value !== Cell.Empty}
+            key={key}
+            onClick={() => {
+              const newBoard = new Map(board).set(key, isXTurn ? Cell.X : Cell.O);
+              setBoard(newBoard);
+
+              setIsXTurn(!isXTurn);
+
+              const [row, col] = key.split('_').map(Number);
+
+              if (
+                isHorizontalWinner(newBoard, row, col)
+                || isVerticalWinner(newBoard, row, col)
+                || isDiagonalWinner(newBoard, row, col)
+              ){
+                setWinner(isXTurn ? Cell.X : Cell.O);
+                return;
+              }
+            }}
+            type="button"
+          >
+            {value && <span className="sr-only">{value}</span>}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+```
+
+At this point, the app should correctly detect all possible win conditions and display the results as expected:
+
+<img width="350" alt="Screen Shot 2022-09-21 at 3 36 16 pm" src="https://user-images.githubusercontent.com/1527164/191422672-a5c7dd89-8515-4d78-9644-72a3f88ed4f8.png">
 
 </details>
