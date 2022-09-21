@@ -94,7 +94,7 @@ A standard tic-tac-toe game board is a 3x3 grid but I want to make this a little
 <details>
 <summary>Solution</summary>
 
-For this project, I decided to use a [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) object to represent the game board. But you can also use a 2D array. Maps are similar to regular objects but have handy getter and setter methods.
+For this project, I decided to use a [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) object to represent the game board. But you can also use a 2D array. Maps are similar to regular JS objects but have handy getter and setter methods.
 
 For the possible board values, I decided to store these in an [Enum](https://www.typescriptlang.org/docs/handbook/enums.html). Enums are a TypeScript-specific language feature and one of the few features which is not a type-level extension of JavaScript.
 
