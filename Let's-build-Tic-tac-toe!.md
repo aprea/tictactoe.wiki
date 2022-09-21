@@ -394,11 +394,11 @@ function App() {
 ```
 
 Take note of how we update the board state in the `onClick` handler. In React, we never want to directly update state variables, i.e. we shouldn't directly update the `board` variable, instead, we want to update the `board` state via the setter that the `setState` hook provides, i.e. `setBoard`. You can read more about the `useState` hook here → https://reactjs.org/docs/hooks-state.html
+</details>
 
-Each player can now take turns but there is no win or draw state:
+When implemented, each player will now be able to take turns but there is no win or draw state:
 
 <img width="396" alt="Screen Shot 2022-09-21 at 3 17 45 pm" src="https://user-images.githubusercontent.com/1527164/191420196-6daba6f5-d3be-4244-bde5-0799122969b4.png">
-</details>
 
 ## Win condition
 
@@ -531,12 +531,11 @@ function App() {
   );
 }
 ```
+</details>
 
 At this point, the app should correctly detect all possible win conditions and display the result as expected:
 
 <img width="350" alt="Screen Shot 2022-09-21 at 3 36 16 pm" src="https://user-images.githubusercontent.com/1527164/191422672-a5c7dd89-8515-4d78-9644-72a3f88ed4f8.png">
-
-</details>
 
 ## Draw condition
 
@@ -554,7 +553,174 @@ Most games of tac-tac-toe end in a draw, so let's implement the draw logic now.
 After implementing the draw logic the `App` component now looks like this:
 
 ```jsx
+function App() {
+  const [board, setBoard] = useState(initialBoard);
+  const [isXTurn, setIsXTurn] = useState(Math.random()>=0.5);
+  const [winner, setWinner] = useState<Cell>(Cell.Empty);
+  const [isDraw, setIsDraw] = useState(false);
 
+  return (
+    <div className="App">
+      <h2>
+        {winner !== Cell.Empty ? (
+          <>
+            <span>{winner} won!</span>
+          </>
+        ) : isDraw ? (
+          <span>Draw!</span>
+        ) : (
+          <span>{isXTurn ? 'X' : 'O'} Turn</span>
+        )}
+      </h2>
+      <div
+        className="board"
+        style={ { width: `${(BOARD_SIZE * 100) + (BOARD_SIZE - 1) * 5}px` } }
+      >
+        {Array.from(board.entries()).map(([key, value]) => (
+          <button
+            className={`cell${value !== Cell.Empty ? ` cell-${value.toLowerCase()}` : ''}`}
+            disabled={value !== Cell.Empty || winner !== Cell.Empty}
+            key={key}
+            onClick={() => {
+              const newBoard = new Map(board).set(key, isXTurn ? Cell.X : Cell.O);
+              setBoard(newBoard);
+
+              const [row, col] = key.split('_').map(Number);
+
+              if (
+                isHorizontalWinner(newBoard, row, col)
+                || isVerticalWinner(newBoard, row, col)
+                || isDiagonalWinner(newBoard, row, col)
+              ){
+                setWinner(isXTurn ? Cell.X : Cell.O);
+                return;
+              }
+
+              if (!Array.from(newBoard.values()).some( cell => cell === Cell.Empty)) {
+                setIsDraw(true);
+                return;
+              }
+
+              setIsXTurn(!isXTurn);
+            }}
+            type="button"
+          >
+            {value && <span className="sr-only">{value}</span>}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+```
+</details>
+
+At this point, the app should correctly detect the draw state and display the result as expected:
+
+<img width="339" alt="Screen Shot 2022-09-21 at 4 06 35 pm" src="https://user-images.githubusercontent.com/1527164/191426834-7e48ddc8-179a-42ca-8e86-28434af518c7.png">
+
+## Restart game button
+
+The game is now in a playable state but it's not possible to restart the game without reloading the browser.
+
+**Tasks**
+1. Add a "Restart game" button below the game board, it's visible at all times.
+2. When clicked, it will reset the app state to the initial state and allow the players to start a new game.
+
+<details>
+<summary>Solution</summary>
+
+The "Restart game" button should look something like this:
+
+```jsx
+<button
+  className="restart-game"
+  type="button"
+  onClick={() => {
+    setBoard(initialBoard);
+    setIsXTurn(Math.random()>=0.5);
+    setWinner(Cell.Empty);
+    setIsDraw(false);
+  }}
+>
+  Restart game
+</button>
+```
+
+And here's what the `App` component looks like with the "Restart button":
+
+```jsx
+function App() {
+  const [board, setBoard] = useState(initialBoard);
+  const [isXTurn, setIsXTurn] = useState(Math.random()>=0.5);
+  const [winner, setWinner] = useState<Cell>(Cell.Empty);
+  const [isDraw, setIsDraw] = useState(false);
+
+  return (
+    <div className="App">
+      <h2>
+        {winner !== Cell.Empty ? (
+          <>
+            <span>{winner} won!</span>
+          </>
+        ) : isDraw ? (
+          <span>Draw!</span>
+        ) : (
+          <span>{isXTurn ? 'X' : 'O'} Turn</span>
+        )}
+      </h2>
+      <div
+        className="board"
+        style={ { width: `${(BOARD_SIZE * 100) + (BOARD_SIZE - 1) * 5}px` } }
+      >
+        {Array.from(board.entries()).map(([key, value]) => (
+          <button
+            className={`cell${value !== Cell.Empty ? ` cell-${value.toLowerCase()}` : ''}`}
+            disabled={value !== Cell.Empty || winner !== Cell.Empty}
+            key={key}
+            onClick={() => {
+              const newBoard = new Map(board).set(key, isXTurn ? Cell.X : Cell.O);
+              setBoard(newBoard);
+
+              const [row, col] = key.split('_').map(Number);
+
+              if (
+                isHorizontalWinner(newBoard, row, col)
+                || isVerticalWinner(newBoard, row, col)
+                || isDiagonalWinner(newBoard, row, col)
+              ){
+                setWinner(isXTurn ? Cell.X : Cell.O);
+                return;
+              }
+
+              if (!Array.from(newBoard.values()).some( cell => cell === Cell.Empty)) {
+                setIsDraw(true);
+                return;
+              }
+
+              setIsXTurn(!isXTurn);
+            }}
+            type="button"
+          >
+            {value && <span className="sr-only">{value}</span>}
+          </button>
+        ))}
+      </div>
+      <button
+        className="restart-game"
+        type="button"
+        onClick={() => {
+          setBoard(initialBoard);
+          setIsXTurn(Math.random()>=0.5);
+          setWinner(Cell.Empty);
+          setIsDraw(false);
+        }}
+      >
+        Restart game
+      </button>
+    </div>
+  );
+}
 ```
 
 </details>
