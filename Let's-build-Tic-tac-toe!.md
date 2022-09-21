@@ -502,7 +502,7 @@ function App() {
         {Array.from(board.entries()).map(([key, value]) => (
           <button
             className={`cell${value !== Cell.Empty ? ` cell-${value.toLowerCase()}` : ''}`}
-            disabled={value !== Cell.Empty}
+            disabled={value !== Cell.Empty || winner !== Cell.Empty}
             key={key}
             onClick={() => {
               const newBoard = new Map(board).set(key, isXTurn ? Cell.X : Cell.O);
