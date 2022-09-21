@@ -347,7 +347,7 @@ The game board should now look like this:
 
 ## Taking turns
 
-We have a board but no way for our players to interact with it. Let's let our players take their turn.
+We now have a board but no way for our players to interact with it. Let's let our players take their turn.
 
 **Tasks**
 1. Create and initialise some state in the `App` component to store whose turn it is. Let's randomise the initial state so it alternates between `X` going first and `O` going first.
